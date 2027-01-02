@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.1 (2027-01-02)
+
+- **Update all your mustache-mem servers together.** The memory file changes one time, when version 1.1.1 opens it. All old facts get the owner `user`. After that, version 1.1.0 and older versions cannot write to the file. Stop all servers, install 1.1.1, then start them again. Make a copy of the file first if you want to go back.
+
+- New: each fact has an owner. A write replaces a fact only if the owner is the same. If the owner is different, the two facts stay, and the result has `conflicts` and `warning` ("conflict with fact #20, owner neon"). Before, two agents with one memory file could replace the facts of each other, also if the keys had different prefixes and only one alias was the same.
+- New: `force` for `set`, `remember` and `forget`. It replaces or deletes the fact of a different owner. The replaced facts stay in the history.
+- New: if owners disagree, a read returns the fact of each owner, with its owner and its time. Gate 3 does not stop them. All other facts still go through gate 3.
+- New: `MUSTACHE_MEM_OWNER` and `--owner` set the owner. The default is `user`. With one owner, the results of writes and searches are the same as in 1.1.0.
+- `recall` and `get --json` show `owner` for each candidate. `recall` also shows `updated` (the time, UTC).
+- `forget` with a `fact_id` that is not in the file now gives `not found`. Before, it gave `forgotten`.
+- Two programs can write to one file at the same time. The second write waits for the first write. A database error does not stop the MCP server.
+- The memory file changes one time, when you open it (schema 3). All old facts get the owner `user`. After that, version 1.1.0 and older versions cannot write to the file. Update all your mustache-mem servers together.
+- Test with no main model (150 short keys, 1,800 questions with new words and 600 questions about facts that are not stored): with one owner, all 2,400 results are the same as in 1.1.0. When two owners each had a different value for every fact, the read gave the two values for 1,095 questions (one owner: 1,131 hits). There were no new false hits.
+- Suite with a main model (1k to 32k, Gemma 4 26B INT4 and Qwen4-35B-Bitcos): we did not run the models again for this release. We ran the suite with the saved answers of the 1.1.0 run. All prompts to the model were the same as in 1.1.0, so all answers came from the saved answers, and all results are the same as in 1.1.0. The median read time was 0.45 ms and 0.55 ms (1.1.0: 0.38 ms and 0.47 ms).
+- Field report: [docs/FIELD_REPORT_SHARED_MEMORY.md](docs/FIELD_REPORT_SHARED_MEMORY.md). Two agents used one file, and one agent replaced a fact of the other. The owner rule is the correction.
+- New tests: `tests/test_owner.py`.
+
 ## 1.1.0 (2027-01-02)
 
 - New embedding model: `mustache-embed-1`, made by MustacheOS. It replaces blink-8M. The model files are 9 MB (before: 31 MB).

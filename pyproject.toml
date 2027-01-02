@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mustache-mem"
-version = "1.1.0"
+version = "1.1.1"
 description = "A standalone memory for any language model: SQLite store, CPU only, no training."
 readme = "README.md"
 requires-python = ">=3.10"

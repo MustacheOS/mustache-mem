@@ -12,6 +12,7 @@
 | `mustache_mem/models/mustache-embed-1/` | The embedding model and its sources |
 | `mustache_mem/cli.py` | Command line: set, get, forget, mcp |
 | `mustache_mem/mcp_server.py` | MCP server with 3 tools |
-| `tests/` | Tests of the store, the update rules, the CLI and the MCP server |
+| `tests/` | Tests of the store, the update rules, the owner rule, the CLI and the MCP server |
+| `docs/FIELD_REPORT_SHARED_MEMORY.md` | Field report: one memory file for two agents |
 | `benchmarks/RESULTS.md` | Method, results and limits of the tests |
 | `benchmarks/raw/` | Raw result files (JSON) |
